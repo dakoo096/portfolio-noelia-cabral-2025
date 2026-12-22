@@ -1,24 +1,37 @@
 <template>
   <section
-    class="mi-stack"
+    class="portfolio-section mi-stack"
     id="mi-stack"
-    data-aos="fade-in"
-    data-aos-easing="ease-in-sine"
-    data-aos-offset="100"
+    data-aos="fade-up"
     data-aos-duration="500"
   >
-    <ParticleBackground />
-    <h2>{{ $t('stack.titulo') }}</h2>
-    <p class="subtitulo" v-html="$t('stack.subtitulo')"></p>
+    <div class="section-header">
+      <span class="section-kicker">{{ $t('stack.kicker') }}</span>
+      <h2 class="section-title">{{ $t('stack.titulo') }}</h2>
+      <p class="section-subtitle">{{ $t('stack.subtitulo') }}</p>
+    </div>
 
-    <div class="mi-stack-container">
-      <div class="categoria-stack" v-for="(categoria, index) in categorias" :key="index">
-        <h3>{{ categoria.titulo }}</h3>
+    <div class="stack-bento">
+      <div
+        v-for="(categoria, index) in categorias"
+        :key="index"
+        class="categoria-stack"
+        :class="{ 'categoria-destacada': categoria.destacada }"
+      >
+        <div class="categoria-header">
+          <div class="categoria-title-wrap">
+            <i :class="['bx', categoria.icono, 'categoria-icon']"></i>
+            <h3>{{ categoria.titulo }}</h3>
+          </div>
+          <span class="categoria-count">{{ categoria.skills.length }}</span>
+        </div>
+
         <div class="categoria-cards">
           <StackCard
             v-for="(skill, idx) in categoria.skills"
             :key="idx"
             :icono="skill.icono"
+            :bxIcon="skill.bxIcon"
             :nombre="skill.nombre"
           />
         </div>
@@ -29,275 +42,174 @@
 
 <script setup>
 import StackCard from './StackCard.vue'
-import ParticleBackground from './ParticleBackground.vue'
-import { onMounted, computed } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
 const categorias = computed(() => [
   {
-    titulo: t('stack.categorias.frontend'),
-    skills: [
-      { icono: './img/logos/html.png', nombre: 'HTML5' },
-      { icono: './img/logos/css.png', nombre: 'CSS3' },
-      { icono: './img/logos/javascript.png', nombre: 'JavaScript' },
-      { icono: './img/logos/typescript.svg', nombre: 'TypeScript' },
-      { icono: './img/logos/vue.png', nombre: 'Vue 3' },
-      { icono: './img/logos/quasar.png', nombre: 'Quasar' },
-      { icono: './img/logos/ionic_logo.png', nombre: 'Ionic' },
-      { icono: './img/logos/pinia.png', nombre: 'Pinia' },
-      { icono: './img/logos/vite.png', nombre: 'Vite' },
-      { icono: './img/logos/tailwindcss.svg', nombre: 'Tailwind CSS' },
-      { icono: './img/logos/bootstrap.png', nombre: 'Bootstrap' },
-    ],
-  },
-  {
     titulo: t('stack.categorias.backend'),
+    icono: 'bx-server',
+    destacada: true,
     skills: [
-      { icono: './img/logos/java.png', nombre: 'Java' },
+      { icono: './img/logos/java.png', nombre: 'Java 17 / 21' },
       { icono: './img/logos/springboot.png', nombre: 'Spring Boot' },
+      { icono: './img/logos/springcloud.png', nombre: 'Spring Cloud' },
       { icono: './img/logos/springsecurity.png', nombre: 'Spring Security' },
       { icono: './img/logos/hibernate.svg', nombre: 'Spring Data JPA / Hibernate' },
-      { icono: './img/logos/springcloud.png', nombre: 'Spring Cloud' },
       { icono: './img/logos/logopython.png', nombre: 'Python' },
       { icono: './img/logos/logofastapi.svg', nombre: 'FastAPI' },
       { icono: './img/logos/php.png', nombre: 'PHP' },
     ],
   },
   {
-    titulo: t('stack.categorias.bd'),
+    titulo: t('stack.categorias.arquitectura'),
+    icono: 'bx-network-chart',
+    skills: [
+      { bxIcon: 'bx-grid-alt', nombre: t('stack.items.microservicios') },
+      { bxIcon: 'bx-transfer-alt', nombre: 'API Gateway' },
+      { bxIcon: 'bx-radar', nombre: 'Eureka / Service Discovery' },
+      { bxIcon: 'bx-link', nombre: 'OpenFeign' },
+      { bxIcon: 'bx-code-curly', nombre: 'APIs REST' },
+      { bxIcon: 'bx-cube-alt', nombre: t('stack.items.arquitectura_modular') },
+      { bxIcon: 'bx-wrench', nombre: t('stack.items.refactoring_legacy') },
+    ],
+  },
+  {
+    titulo: t('stack.categorias.datos'),
+    icono: 'bx-data',
     skills: [
       { icono: './img/logos/postgresql.png', nombre: 'PostgreSQL' },
       { icono: './img/logos/mysql.png', nombre: 'MySQL' },
+      { bxIcon: 'bx-table', nombre: t('stack.items.sql_modelado') },
+      { bxIcon: 'bx-cog', nombre: 'Stored Procedures' },
       { icono: './img/logos/sqlalchemy.svg', nombre: 'SQLAlchemy' },
       { icono: './img/logos/flyway.svg', nombre: 'Flyway' },
       { icono: './img/logos/alembic.svg', nombre: 'Alembic' },
+      { bxIcon: 'bx-layer', nombre: 'Database per Service' },
     ],
   },
   {
-    titulo: t('stack.categorias.herramientas'),
+    titulo: t('stack.categorias.devops'),
+    icono: 'bx-terminal',
     skills: [
+      { icono: './img/logos/docker.png', nombre: 'Docker' },
       { icono: './img/logos/git.png', nombre: 'Git' },
       { icono: './img/logos/github.png', nombre: 'GitHub' },
-      { icono: './img/logos/docker.png', nombre: 'Docker' },
+      { bxIcon: 'bx-package', nombre: 'Maven' },
+      { bxIcon: 'bx-git-branch', nombre: 'CI/CD' },
       { icono: './img/logos/postman.png', nombre: 'Postman' },
-      { icono: './img/logos/firebase.svg', nombre: 'Firebase' },
-      { icono: './img/logos/render.svg', nombre: 'Render' },
-      { icono: './img/logos/supabase.svg', nombre: 'Supabase' },
-    ],
-  },
-  {
-    titulo: t('stack.categorias.testing'),
-    skills: [
       { icono: './img/logos/pytest.svg', nombre: 'Pytest' },
       { icono: './img/logos/cypress.png', nombre: 'Cypress' },
     ],
   },
   {
-    titulo: t('stack.categorias.otros'),
+    titulo: t('stack.categorias.frontend'),
+    icono: 'bx-layout',
     skills: [
-      { icono: './img/logos/godot.png', nombre: 'Godot' },
-      { icono: './img/logos/zbrush.png', nombre: 'ZBrush' },
+      { icono: './img/logos/vue.png', nombre: 'Vue 3' },
+      { icono: './img/logos/quasar.png', nombre: 'Quasar' },
+      { icono: './img/logos/typescript.svg', nombre: 'TypeScript' },
+      { icono: './img/logos/javascript.png', nombre: 'JavaScript' },
+      { icono: './img/logos/ionic_logo.png', nombre: 'Ionic' },
+      { icono: './img/logos/pinia.png', nombre: 'Pinia' },
+      { bxIcon: 'bx-cloud-download', nombre: 'Axios' },
+      { icono: './img/logos/vite.png', nombre: 'Vite' },
+      { icono: './img/logos/tailwindcss.svg', nombre: 'Tailwind CSS' },
     ],
   },
 ])
-
-let observer = null
-let lastScrollY = 0
-
-const hacerShine = () => {
-  if (window.innerWidth <= 768) return
-  const section = document.querySelector('.mi-stack')
-  if (!section) return
-
-  section.classList.remove('shine')
-  void section.offsetWidth
-  section.classList.add('shine')
-}
-
-onMounted(() => {
-  const section = document.querySelector('#mi-stack')
-  if (!section) return
-
-  observer = new IntersectionObserver(
-    (entries) => {
-      const currentScrollY = window.scrollY
-
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const scrollingDown = currentScrollY > lastScrollY
-
-          if (scrollingDown) {
-            hacerShine()
-          }
-        }
-      })
-      lastScrollY = currentScrollY
-    },
-    { threshold: 0.25 },
-  )
-
-  observer.observe(section)
-})
 </script>
 
 <style scoped>
-.mi-stack {
-  position: relative;
-  width: 90%;
-  margin: 3rem auto;
-  background: linear-gradient(135deg, #f8f8f87c, #eaeaea71);
-  box-shadow: 0px 1px 4px rgba(44, 26, 44, 0.2);
-  padding: 2rem 1.4rem;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(6px);
-  text-align: center;
-  cursor: default;
-  overflow: hidden;
-}
-
-.mi-stack h2 {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  font-size: 3rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #343a40 20%, #f38cbe 80%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: -1px;
-  margin-bottom: 0.5rem;
-  display: inline-block;
-  transition: all 0.3s ease;
-}
-
-.mi-stack h2:hover {
-  transform: scale(1.05);
-  filter: brightness(1.1);
-}
-
-p {
-  line-height: 1.7;
-  color: #6f6f6f;
-}
-
-.mi-stack h2::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 6px;
-  background: linear-gradient(90deg, #e8b7cf, #e3c3e8);
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(232, 183, 207, 0.4);
-}
-
-.subtitulo {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  color: #555;
-  font-size: 1.15rem;
-  max-width: 70%;
-  margin: 0.5rem auto 2.5rem;
-  opacity: 0.85;
-}
-
-.mi-stack-container {
-  position: relative;
-  z-index: 1;
+.stack-bento {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  gap: 1.35rem;
 }
 
-/* Tarjetas de categoría */
 .categoria-stack {
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  backdrop-filter: blur(4px);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .categoria-stack:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(232, 183, 207, 0.25);
-  border-color: rgba(232, 183, 207, 0.6);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+}
+
+.categoria-destacada {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-soft) 100%);
+  border-color: var(--accent-border);
+}
+
+.categoria-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.categoria-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.categoria-icon {
+  font-size: 1.2rem;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  padding: 0.4rem;
+  border-radius: 9px;
 }
 
 .categoria-stack h3 {
   font-family: 'Outfit', sans-serif;
-  font-size: 0.85rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: #64748b;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 1.2rem;
-  text-align: left;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-  padding-bottom: 0.6rem;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.categoria-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
 }
 
 .categoria-cards {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
   gap: 0.55rem;
 }
 
-/* Responsivo */
-@media (max-width: 1200px) {
-  .mi-stack-container {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .mi-stack-container {
+@media (max-width: 820px) {
+  .stack-bento {
     grid-template-columns: 1fr;
   }
 
-  .mi-stack h2 {
-    font-size: 1.8rem;
-  }
-
-  .categoria-stack h3 {
-    font-size: 0.95rem;
+  .categoria-destacada {
+    grid-column: auto;
   }
 }
 
-@media (max-width: 400px) {
-  .mi-stack h2 {
-    font-size: 1.2rem;
-  }
-
-  .subtitulo {
-    font-size: 0.8rem;
-    max-width: 95%;
-  }
-
-  .categoria-stack h3 {
-    font-size: 1rem;
-  }
-
-  .mi-stack-container-card {
-    width: 60px;
-    height: 80px;
-  }
-
-  .mi-stack-container-card img {
-    width: 40px;
-    height: 40px;
+@media (max-width: 576px) {
+  .categoria-stack {
+    padding: 1.2rem;
   }
 }
 </style>

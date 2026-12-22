@@ -1,6 +1,16 @@
 <template>
   <div class="skill-badge">
-    <img :src="icono" :alt="nombre" class="skill-icon" loading="lazy" decoding="async" width="22" height="22" />
+    <img
+      v-if="icono"
+      :src="icono"
+      :alt="nombre"
+      class="skill-icon"
+      loading="lazy"
+      decoding="async"
+      width="20"
+      height="20"
+    />
+    <i v-else-if="bxIcon" :class="['bx', bxIcon, 'skill-bx-icon']" aria-hidden="true"></i>
     <span class="skill-label">{{ nombre }}</span>
   </div>
 </template>
@@ -8,6 +18,7 @@
 <script setup>
 defineProps({
   icono: String,
+  bxIcon: String,
   nombre: String,
 })
 </script>
@@ -16,70 +27,54 @@ defineProps({
 .skill-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(203, 213, 225, 0.8);
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
   cursor: default;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease;
-  backdrop-filter: blur(4px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .skill-badge:hover {
-  transform: translateY(-3px);
-  background: rgba(255, 255, 255, 0.95);
-  border-color: #e8b7cf;
-  box-shadow: 0 6px 20px rgba(232, 183, 207, 0.35);
+  transform: translateY(-2px);
+  background: var(--bg-surface);
+  border-color: var(--accent-border);
 }
 
 .skill-icon {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
+  flex-shrink: 0;
+}
+
+.skill-bx-icon {
+  font-size: 1.05rem;
+  color: var(--accent-primary);
   flex-shrink: 0;
 }
 
 .skill-label {
   font-family: 'Inter', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #1e293b;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-primary);
   white-space: nowrap;
 }
 
-/* Dark mode */
-:global(body.dark-mode) .skill-badge {
-  background: rgba(30, 27, 40, 0.7);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-:global(body.dark-mode) .skill-badge:hover {
-  background: rgba(55, 45, 65, 0.9);
-  border-color: rgba(243, 140, 190, 0.5);
-  box-shadow: 0 6px 20px rgba(243, 140, 190, 0.2);
-}
-
-:global(body.dark-mode) .skill-label {
-  color: #e2e8f0;
-}
-
-@media (max-width: 600px) {
+@media (max-width: 576px) {
   .skill-badge {
-    padding: 5px 10px;
+    padding: 0.38rem 0.7rem;
   }
 
   .skill-icon {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
   }
 
   .skill-label {
-    font-size: 0.78rem;
+    font-size: 0.79rem;
   }
 }
 </style>

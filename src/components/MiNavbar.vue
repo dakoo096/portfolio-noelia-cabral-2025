@@ -1,67 +1,114 @@
 <template>
-  <nav class="navbar navbar-expand-lg" :class="{ scrolled: scrolled }">
-    <div class="container-fluid px-3">
+  <nav class="navbar" :class="{ scrolled: scrolled }" aria-label="Navegación principal">
+    <div class="nav-inner">
       <!-- Logo Brand -->
-      <a class="navbar-brand d-flex align-items-center" href="#" @click.prevent="handleNavClick('body')" aria-label="Noelia Cabral - Inicio">
+      <a
+        class="navbar-brand"
+        href="#"
+        @click.prevent="handleNavClick('inicio')"
+        aria-label="Noelia Cabral - Inicio"
+      >
         <span class="logo-initials">NC</span>
         <span class="logo-name">Noelia Cabral</span>
       </a>
 
-      <!-- Botón hamburguesa -->
+      <!-- Botón hamburguesa (solo mobile) -->
       <button
         class="navbar-toggler"
-        :class="{ collapsed: !isMenuOpen }"
         type="button"
         @click="toggleMenu"
         aria-controls="navbarNav"
         :aria-expanded="isMenuOpen"
-        :aria-label="isMenuOpen ? (currentLang === 'es' ? 'Cerrar menú de navegación' : 'Close navigation menu') : (currentLang === 'es' ? 'Abrir menú de navegación' : 'Open navigation menu')"
+        :aria-label="
+          isMenuOpen
+            ? currentLang === 'es'
+              ? 'Cerrar menú de navegación'
+              : 'Close navigation menu'
+            : currentLang === 'es'
+              ? 'Abrir menú de navegación'
+              : 'Open navigation menu'
+        "
       >
-        <span class="navbar-toggler-icon"></span>
+        <i :class="['bx', isMenuOpen ? 'bx-x' : 'bx-menu']"></i>
       </button>
 
       <!-- Links -->
-      <div class="collapse navbar-collapse justify-content-end" :class="{ show: isMenuOpen }" id="navbarNav">
-        <ul class="navbar-nav align-items-center">
+      <div class="nav-menu" :class="{ open: isMenuOpen }" id="navbarNav">
+        <ul class="navbar-nav">
           <li class="nav-item">
-            <a class="nav-link" href="#" @click.prevent="handleNavClick('body')">{{
-              $t('navbar.inicio')
-            }}</a>
+            <a
+              class="nav-link"
+              :class="{ active: activeSection === 'inicio' }"
+              href="#"
+              @click.prevent="handleNavClick('inicio')"
+            >
+              {{ $t('navbar.inicio') }}
+            </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#acerca-de-mi" @click.prevent="handleNavClick('#acerca-de-mi')">{{
-              $t('navbar.acerca_de_mi') }}</a>
+            <a
+              class="nav-link"
+              :class="{ active: activeSection === 'acerca-de-mi' }"
+              href="#acerca-de-mi"
+              @click.prevent="handleNavClick('acerca-de-mi')"
+            >
+              {{ $t('navbar.acerca_de_mi') }}
+            </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#mi-stack" @click.prevent="handleNavClick('#mi-stack')">{{
-              $t('navbar.mis_habilidades')
-            }}</a>
+            <a
+              class="nav-link"
+              :class="{ active: activeSection === 'experiencia' }"
+              href="#experiencia"
+              @click.prevent="handleNavClick('experiencia')"
+            >
+              {{ $t('navbar.experiencia') }}
+            </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#mis-proyectos" @click.prevent="handleNavClick('#mis-proyectos')">{{
-              $t('navbar.mis_proyectos') }}</a>
+            <a
+              class="nav-link"
+              :class="{ active: activeSection === 'mi-stack' }"
+              href="#mi-stack"
+              @click.prevent="handleNavClick('mi-stack')"
+            >
+              {{ $t('navbar.mis_habilidades') }}
+            </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#contacto" @click.prevent="handleNavClick('#contacto')">{{
-              $t('navbar.contacto')
-            }}</a>
+            <a
+              class="nav-link"
+              :class="{ active: activeSection === 'mis-proyectos' }"
+              href="#mis-proyectos"
+              @click.prevent="handleNavClick('mis-proyectos')"
+            >
+              {{ $t('navbar.mis_proyectos') }}
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              :class="{ active: activeSection === 'contacto' }"
+              href="#contacto"
+              @click.prevent="handleNavClick('contacto')"
+            >
+              {{ $t('navbar.contacto') }}
+            </a>
           </li>
 
-          <!-- Botón de idioma -->
-          <li class="nav-item mx-2 d-flex align-items-center">
+          <li class="nav-controls">
             <button
               class="lang-btn"
+              type="button"
               @click="toggleLanguage"
               :aria-label="currentLang === 'es' ? 'Cambiar idioma a Inglés' : 'Switch language to Spanish'"
             >
               {{ currentLang === 'es' ? 'EN' : 'ES' }}
             </button>
-          </li>
 
-          <!-- Botón modo oscuro -->
-          <li class="nav-item d-flex align-items-center">
             <button
               class="dark-mode-btn"
+              type="button"
               @click="toggleDarkMode"
               :aria-label="isDark ? 'Activar modo claro' : 'Activar modo oscuro'"
             >
@@ -82,7 +129,9 @@ const { locale } = useI18n()
 const isDark = ref(false)
 const scrolled = ref(false)
 const isMenuOpen = ref(false)
+const activeSection = ref('inicio')
 
+const sectionIds = ['acerca-de-mi', 'experiencia', 'mi-stack', 'mis-proyectos', 'contacto']
 const currentLang = computed(() => locale.value)
 
 const toggleMenu = () => {
@@ -93,9 +142,20 @@ const closeMenu = () => {
   isMenuOpen.value = false
 }
 
-const handleNavClick = (targetSelector) => {
+const handleNavClick = (sectionId) => {
   closeMenu()
-  scrollToSection(targetSelector)
+  activeSection.value = sectionId
+  if (sectionId === 'inicio') {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    return
+  }
+  const target = document.getElementById(sectionId)
+  if (!target) return
+
+  const navbarEl = document.querySelector('.navbar')
+  const navbarHeight = navbarEl ? navbarEl.offsetHeight + 16 : 80
+  const targetPosition = target.getBoundingClientRect().top + window.scrollY - navbarHeight
+  window.scrollTo({ top: targetPosition, behavior: 'smooth' })
 }
 
 const handleClickOutside = (event) => {
@@ -114,6 +174,7 @@ const handleResize = () => {
 const toggleLanguage = () => {
   locale.value = locale.value === 'es' ? 'en' : 'es'
   localStorage.setItem('language', locale.value)
+  document.documentElement.lang = locale.value
 }
 
 const toggleDarkMode = () => {
@@ -122,47 +183,40 @@ const toggleDarkMode = () => {
   localStorage.setItem('darkMode', isDark.value)
 }
 
+const updateActiveSection = () => {
+  const scrollPos = window.scrollY
+  if (scrollPos < 180) {
+    activeSection.value = 'inicio'
+    return
+  }
+
+  // Si llegamos al final de la página, marcar Contacto
+  if (window.innerHeight + scrollPos >= document.documentElement.scrollHeight - 40) {
+    activeSection.value = 'contacto'
+    return
+  }
+
+  const probe = scrollPos + 160
+  let current = 'inicio'
+  for (const id of sectionIds) {
+    const el = document.getElementById(id)
+    if (el && el.offsetTop <= probe) {
+      current = id
+    }
+  }
+  activeSection.value = current
+}
+
 let ticking = false
 const handleScroll = () => {
   if (!ticking) {
     window.requestAnimationFrame(() => {
-      scrolled.value = window.scrollY > 30
+      scrolled.value = window.scrollY > 24
+      updateActiveSection()
       ticking = false
     })
     ticking = true
   }
-}
-
-// Custom smooth scroll for slower speed
-const scrollToSection = (targetSelector) => {
-  const target = document.querySelector(targetSelector)
-  if (!target) return
-
-  // Offset para tener en cuenta el navbar fijo
-  const navbarHeight = document.querySelector('.navbar').offsetHeight
-  const targetPosition = target.getBoundingClientRect().top + window.scrollY - navbarHeight
-  const startPosition = window.scrollY
-  const distance = targetPosition - startPosition
-  const duration = 1000 // 1000ms = 1 second for a slow scroll
-  let startTime = null
-
-  const animation = (currentTime) => {
-    if (startTime === null) startTime = currentTime
-    const timeElapsed = currentTime - startTime
-    const run = easeInOutQuad(timeElapsed, startPosition, distance, duration)
-    window.scrollTo(0, run)
-    if (timeElapsed < duration) requestAnimationFrame(animation)
-  }
-
-  // Easing function for smooth acceleration and deceleration
-  const easeInOutQuad = (t, b, c, d) => {
-    t /= d / 2
-    if (t < 1) return (c / 2) * t * t + b
-    t--
-    return (-c / 2) * (t * (t - 2) - 1) + b
-  }
-
-  requestAnimationFrame(animation)
 }
 
 onMounted(() => {
@@ -173,7 +227,7 @@ onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true })
   document.addEventListener('click', handleClickOutside)
   window.addEventListener('resize', handleResize)
-  handleScroll() // Trigger initially to catch load state
+  handleScroll()
 })
 
 onBeforeUnmount(() => {
@@ -184,294 +238,273 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-/* Navbar base */
 .navbar {
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 0.8rem 1rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  background-color: var(--bg-nav);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
   position: fixed;
   top: 0;
-  left: 50% !important;
+  left: 50%;
   transform: translateX(-50%);
-  width: 100% !important;
+  width: 100%;
   max-width: 100%;
-  box-sizing: border-box;
-  z-index: 9999;
-  will-change: top, width, border-radius, padding;
-  transition: 
-    top 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    max-width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    border-radius 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    padding 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 9990;
+  transition:
+    top 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-/* Transición al hacer scroll */
 .navbar.scrolled {
-  top: 1.25rem;
-  width: 90% !important;
-  max-width: 1200px;
-  border-radius: 18px;
-  border: 1.5px solid #cbd5e1;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-  background-color: rgba(248, 250, 252, 0.92);
-  padding: 0.4rem 1.5rem;
+  top: 0.9rem;
+  width: calc(100% - 2rem);
+  max-width: 1120px;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  background-color: var(--bg-nav-scrolled);
+  padding: 0.55rem 1.25rem;
 }
 
-/* Logo Brand */
-.navbar-brand {
+.nav-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   text-decoration: none;
-  padding: 0 !important;
+  padding: 0;
+  margin: 0;
 }
 
 .logo-initials {
-  background: linear-gradient(135deg, #e8b7cf, #875785);
+  background: var(--accent-gradient);
   color: #ffffff;
   font-family: 'Outfit', sans-serif;
   font-weight: 800;
-  font-size: 1rem;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  font-size: 0.92rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.02em;
+  box-shadow: 0 4px 12px rgba(125, 62, 106, 0.25);
 }
 
 .logo-name {
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: -0.3px;
-  background: linear-gradient(135deg, #343a40 20%, #f38cbe 80%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transition: filter 0.3s ease;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
 
-.logo-name:hover {
-  filter: brightness(1.2);
+.nav-menu {
+  display: flex;
+  align-items: center;
 }
 
-/* Links */
-.navbar-nav .nav-link {
+.navbar-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
   position: relative;
-  padding: 0.5rem 1rem !important;
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
   font-family: 'Inter', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  background: linear-gradient(135deg, #343a40 20%, #f38cbe 80%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transition: all 0.25s ease;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: 9px;
+  transition: color 0.2s ease, background-color 0.2s ease;
   text-decoration: none;
 }
 
-.navbar-nav .nav-link::after {
+.nav-link:hover {
+  color: var(--accent-primary);
+  background-color: var(--accent-soft);
+}
+
+.nav-link.active {
+  color: var(--accent-primary);
+  background-color: var(--accent-soft);
+  font-weight: 600;
+}
+
+.nav-link.active::after {
   content: '';
   position: absolute;
-  bottom: 0px;
+  bottom: 4px;
   left: 50%;
-  width: 0;
-  height: 2px;
-  background-color: #f38cbe;
-  transition: all 0.25s ease;
   transform: translateX(-50%);
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-primary);
 }
 
-.navbar-nav .nav-link:hover::after {
-  width: 60%;
-}
-
-.navbar-nav .nav-link:hover {
-  filter: brightness(1.25);
-  transform: translateY(-1px);
-}
-
-/* Botón de idioma (Estilo outline como captura) */
-.lang-btn {
-  background: transparent;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  color: #0f172a;
+.nav-controls {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 5px 9px;
+  gap: 0.45rem;
+  margin-left: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.lang-btn {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 0.42rem 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
   line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .lang-btn:hover {
-  background-color: #0f172a;
-  border-color: #0f172a;
-  color: #ffffff;
-  transform: translateY(-1px);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-soft);
 }
 
-/* Botón modo oscuro */
 .dark-mode-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #475569;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  border-radius: 9px;
+  width: 34px;
+  height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
-  padding: 0;
-  transition: all 0.25s ease;
-  border-radius: 8px;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-}
-
-.dark-mode-btn i {
-  transition: transform 0.25s ease;
-  display: inline-block;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .dark-mode-btn:hover {
-  color: #0f172a;
-  background-color: rgba(0, 0, 0, 0.03);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
 }
 
-.dark-mode-btn:hover i {
-  transform: scale(1.1) rotate(15deg);
-}
-
-/* Adaptación para pantallas oscuras */
-body.dark-mode .navbar {
-  background-color: rgba(30, 30, 30, 0.95);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-body.dark-mode .navbar.scrolled {
-  background-color: rgba(18, 18, 18, 0.9);
-  border-color: #334155;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-}
-
-body.dark-mode .logo-name {
-  background: linear-gradient(135deg, #f1f5f9 20%, #f38cbe 80%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-}
-
-body.dark-mode .navbar-nav .nav-link {
-  background: linear-gradient(135deg, #cbd5e1 20%, #f38cbe 80%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-}
-
-body.dark-mode .navbar-nav .nav-link:hover {
-  filter: brightness(1.25);
-}
-
-body.dark-mode .lang-btn {
-  color: #f1f5f9 !important;
-  border-color: #475569 !important;
-}
-
-body.dark-mode .lang-btn:hover {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
-  border-color: #f1f5f9 !important;
-}
-
-body.dark-mode .dark-mode-btn {
-  color: #cbd5e1 !important;
-}
-
-body.dark-mode .dark-mode-btn:hover {
-  color: #ffffff !important;
-  background-color: rgba(255, 255, 255, 0.05) !important;
-}
-
-/* Botón hamburguesa */
 .navbar-toggler {
-  border: 1.5px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 0.35rem 0.65rem;
-  transition: all 0.25s ease;
-  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 0.35rem 0.55rem;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
 .navbar-toggler:focus {
-  box-shadow: 0 0 0 3px rgba(243, 140, 190, 0.35);
   outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft-strong);
 }
 
-body.dark-mode .navbar-toggler {
-  border-color: #475569;
-}
-
-body.dark-mode .navbar-toggler-icon {
-  filter: invert(1) brightness(1.8);
-}
-
-/* Responsive */
 @media (max-width: 991px) {
+  .navbar-toggler {
+    display: inline-flex;
+  }
+
   .navbar.scrolled {
-    width: 95% !important;
-    border-radius: 12px;
-    padding: 0.5rem 1rem;
-  }
-
-  .navbar-collapse {
-    background-color: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    text-align: center;
+    width: calc(100% - 1rem);
     border-radius: 14px;
-    padding: 1rem;
-    margin-top: 0.75rem;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 0.55rem 1rem;
   }
 
-  body.dark-mode .navbar-collapse {
-    background-color: rgba(24, 24, 27, 0.98);
-    border-color: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  .nav-menu {
+    display: none;
+    width: 100%;
+    margin-top: 0.85rem;
+    padding: 0.9rem;
+    border-radius: 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-menu.open {
+    display: block;
   }
 
   .navbar-nav {
-    align-items: stretch !important;
-    gap: 0.5rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
   }
 
-  .navbar-nav .nav-item {
+  .nav-item {
     width: 100%;
   }
 
-  .navbar-nav .nav-link {
-    padding: 0.6rem 0.5rem !important;
+  .nav-link {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+  }
+
+  .nav-link.active::after {
+    display: none;
+  }
+
+  .nav-controls {
+    margin-left: 0;
+    margin-top: 0.65rem;
+    padding-left: 0;
+    padding-top: 0.75rem;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+    width: 100%;
+    justify-content: flex-start;
   }
 
   .lang-btn {
-    width: 100%;
-    margin: 0.5rem 0;
+    padding: 0.5rem 0.9rem;
   }
 
   .dark-mode-btn {
-    width: 100%;
-    justify-content: center;
-    padding: 0.6rem 0.5rem;
+    width: 38px;
+    height: 38px;
   }
 }
 </style>

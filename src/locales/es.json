@@ -2,129 +2,273 @@
   "navbar": {
     "inicio": "Inicio",
     "acerca_de_mi": "Acerca de mí",
-    "mis_habilidades": "Mis Habilidades",
-    "mis_proyectos": "Mis Proyectos",
+    "experiencia": "Experiencia",
+    "mis_habilidades": "Habilidades",
+    "mis_proyectos": "Proyectos",
     "contacto": "Contacto"
   },
   "header": {
-    "hola": "¡Hola! Soy Noelia Cabral",
-    "rol": "Desarrolladora Full Stack"
+    "badge": "Disponible para nuevos desafíos · Córdoba, AR",
+    "saludo": "Hola, soy",
+    "nombre": "Noelia Cabral",
+    "rol": "Software Developer · Backend & Full Stack",
+    "especialidad": "Java & Spring Boot · Python & FastAPI · Vue 3",
+    "resumen": "Desarrollo, mantenimiento y modernización de sistemas en producción. Enfocada en ingeniería backend, APIs REST, migración de sistemas legacy y arquitecturas distribuidas.",
+    "cta_proyectos": "Ver proyectos",
+    "cta_cv": "Descargar CV",
+    "cta_contacto": "Contactarme"
   },
   "acerca_de_mi": {
+    "kicker": "01 / Perfil",
     "titulo": "Acerca de mí",
-    "p1": "Soy desarrolladora Full Stack con experiencia en el desarrollo y mantenimiento de aplicaciones web en producción. Actualmente formo parte del equipo de desarrollo de la Municipalidad de Córdoba, trabajando principalmente con Vue 3, TypeScript, Python/FastAPI y PostgreSQL.",
-    "p2": "También desarrollo proyectos propios de punta a punta utilizando Python/FastAPI y Java/Spring Boot, implementando APIs REST, autenticación, persistencia de datos, migraciones, Docker y despliegues productivos. Me interesa especialmente el desarrollo backend y la construcción de soluciones Full Stack, combinando mi experiencia con Vue en frontend con distintos ecosistemas backend según las necesidades de cada proyecto.",
-    "p3": "Disfruto resolver problemas, aprender nuevas tecnologías y llevar una idea desde el desarrollo hasta su puesta en producción. Busco seguir creciendo profesionalmente en proyectos donde pueda profundizar mis conocimientos de backend y aportar una mirada Full Stack.",
+    "p1": "Soy Técnica Superior en Desarrollo Web y Aplicaciones Digitales, y desarrolladora de software con más de un año de experiencia profesional en desarrollo, mantenimiento evolutivo y modernización de sistemas en producción.",
+    "p2": "Actualmente integro el equipo de desarrollo de la Municipalidad de Córdoba, trabajando en APIs REST, migración progresiva de sistemas legacy, refactoring, integración de servicios, Docker y bases de datos relacionales (PostgreSQL).",
+    "p3": "En paralelo construyo proyectos independientes de punta a punta con Java 21, Spring Boot y Spring Cloud —incluyendo microservicios, API Gateway y Service Discovery— y soluciones SaaS en producción con FastAPI y Vue 3. Mi foco está puesto en la ingeniería backend y las arquitecturas distribuidas.",
+    "metricas": {
+      "exp_valor": "+1 año",
+      "exp_label": "Sistemas en producción",
+      "muni_valor": "5+",
+      "muni_label": "Sistemas municipales",
+      "prod_valor": "2 SaaS",
+      "prod_label": "Proyectos propios online"
+    },
     "status_card": {
-      "titulo": "ESTADO",
-      "disponible": "Disponible",
+      "titulo": "PERFIL TÉCNICO",
+      "disponible": "Abierta a oportunidades",
+      "rol_actual": "Rol actual",
+      "rol_actual_val": "Full Stack Dev · Muni. Córdoba",
+      "enfoque": "Enfoque",
+      "enfoque_val": "Backend & Arquitecturas Distribuidas",
       "ubicacion": "Ubicación",
-      "ubicacion_val": "Córdoba, Argentina",
+      "ubicacion_val": "Jesús María, Córdoba, AR",
       "modalidad": "Modalidad",
       "modalidad_val": "Remoto / Híbrido",
       "idiomas": "Idiomas",
-      "idiomas_val": "Español (Nativo) / Inglés A2"
+      "idiomas_val": "Español (Nativo) · Inglés A2"
     }
   },
+  "experiencia": {
+    "kicker": "02 / Trayectoria",
+    "titulo": "Experiencia y Formación",
+    "subtitulo": "Experiencia en sistemas productivos de alto impacto, modernización de arquitectura y formación continua en ingeniería de software y gestión tecnológica.",
+    "tab_experiencia": "Experiencia Profesional",
+    "tab_educacion": "Educación y Formación",
+    "badge_actual": "Actualidad",
+    "badge_en_desarrollo": "En desarrollo",
+    "badge_etapa_inicial": "Etapa inicial",
+    "badge_produccion": "En producción",
+    "ver_sistema": "Visitar plataforma",
+    "muni": {
+      "empresa": "Municipalidad de Córdoba",
+      "puesto": "Desarrolladora Full Stack",
+      "periodo": "Agosto 2025 – Actualidad",
+      "resumen": "Desarrollo backend y frontend, mantenimiento evolutivo, análisis técnico, integración de servicios y resolución de incidencias. Trabajo con entornos contenerizados y flujos de despliegue en distintos ambientes.",
+      "proyectos": {
+        "mbta": {
+          "nombre": "MBTA – Gestión Administrativa y Nóminas Municipales",
+          "estado": "En producción",
+          "desc": "Participación en la migración progresiva del backend de PHP a FastAPI: desarrollo de endpoints REST, refactoring y adaptación de reglas de negocio. Cambios en PostgreSQL, procedimientos almacenados, facturación y devengamientos."
+        },
+        "geoportal": {
+          "nombre": "Geoportal – Plataforma de Información Geográfica (GIS)",
+          "estado": "En producción",
+          "desc": "Desarrollo de funcionalidades y APIs REST con FastAPI y PostgreSQL. Integración de servicios WMS/WFS con GeoServer, visualización con Leaflet, modernización de componentes y uso de Docker."
+        },
+        "soluciones_gis": {
+          "nombre": "Soluciones GIS – Sistema de Gestión Catastral",
+          "estado": "En producción",
+          "desc": "Desarrollo y mantenimiento de funcionalidades para gestión de parcelas y nomenclaturas catastrales. Uso de Docker y participación en flujos de integración y despliegue en ambientes de desarrollo y testing.",
+          "tags": ["GIS Catastral", "Docker", "CI/CD", "Dev & Testing"]
+        },
+        "panol": {
+          "nombre": "Sistema de Gestión de Pañol",
+          "estado": "En desarrollo",
+          "desc": "Análisis de requerimientos, reglas de negocio y modelado relacional para inventarios y movimientos de stock. Definición de módulos funcionales, planificación técnica y uso de Docker.",
+          "tags": ["Análisis Funcional", "Modelado Relacional", "Stock e Inventarios", "Docker"]
+        },
+        "boletin": {
+          "nombre": "Boletín Oficial de la Provincia de Córdoba",
+          "estado": "Etapa inicial",
+          "desc": "Participación en la planificación y definición inicial de arquitectura para la futura migración del sistema existente.",
+          "tags": ["Arquitectura", "Planificación", "Migración de Sistemas"]
+        }
+      }
+    },
+    "clinica": {
+      "empresa": "Clínica Jesús María",
+      "puesto": "Administrativa de Facturación Médica",
+      "periodo": "Julio 2015 – Julio 2025",
+      "desc": "Diez años de trayectoria previa en gestión de facturación médica ambulatoria e internación, coordinación administrativa y manejo riguroso de información confidencial."
+    },
+    "educacion_titulo": "Educación Académica",
+    "educacion": [
+      {
+        "institucion": "Universidad Nacional de Cuyo",
+        "titulo": "Licenciatura en Gestión Tecnológica de las Organizaciones",
+        "periodo": "2026 – Actualidad",
+        "estado": "En curso"
+      },
+      {
+        "institucion": "Instituto Superior Politécnico Córdoba",
+        "titulo": "Tecnicatura Superior en Desarrollo Web y Aplicaciones Digitales",
+        "periodo": "2021 – 2023",
+        "estado": "Graduada"
+      },
+      {
+        "institucion": "Formación Universitaria / Terciaria",
+        "titulo": "Tecnicatura en Ciencia de Datos e Inteligencia Artificial",
+        "periodo": "Ingreso previsto 2027",
+        "estado": "Próximamente"
+      }
+    ],
+    "complementaria_titulo": "Formación Complementaria e Idiomas",
+    "complementaria": [
+      {
+        "entidad": "Todocode Academy",
+        "curso": "Java, POO, JPA, Spring Boot y Spring Cloud",
+        "periodo": "2024 – 2025"
+      },
+      {
+        "entidad": "XAcademy",
+        "curso": "QA Automation con Cypress",
+        "periodo": "2024"
+      },
+      {
+        "entidad": "Codo a Codo 4.0",
+        "curso": "Full Stack Java",
+        "periodo": "2023"
+      },
+      {
+        "entidad": "Idiomas · Cultural Inglesa",
+        "curso": "Español nativo · Inglés A2 (en formación continua)",
+        "periodo": "2025 – Actualidad"
+      }
+    ]
+  },
   "stack": {
-    "titulo": "Mis Habilidades",
-    "subtitulo": "Tecnologías con las que trabajo en proyectos profesionales y personales, abarcando frontend, backend, persistencia, testing y despliegue.",
+    "kicker": "03 / Competencias",
+    "titulo": "Competencias Técnicas",
+    "subtitulo": "Stack organizado con foco en ingeniería backend, arquitectura de microservicios, persistencia relacional, contenedores y desarrollo frontend moderno.",
     "categorias": {
-      "frontend": "Frontend",
       "backend": "Backend",
-      "bd": "Bases de Datos / Persistencia",
-      "herramientas": "Herramientas / DevOps",
-      "testing": "Testing / QA",
-      "otros": "Desarrollo de videojuegos / Diseño 3D"
+      "arquitectura": "Arquitectura & Patrones",
+      "datos": "Datos y Persistencia",
+      "devops": "DevOps y Testing",
+      "frontend": "Frontend"
+    },
+    "items": {
+      "microservicios": "Microservicios",
+      "arquitectura_modular": "Arquitectura Modular",
+      "refactoring_legacy": "Refactoring & Sistemas Legacy",
+      "sql_modelado": "SQL & Modelado Relacional"
     }
   },
   "proyectos": {
-    "titulo": "Mis Proyectos",
-    "subtitulo": "Selección de mis proyectos laborales en producción y desarrollos personales, creados con diversas tecnologías y arquitecturas.",
-    "laborales": "Experiencia & Proyectos Laborales",
-    "personales": "Proyectos Personales & Destacados",
-    "destacados": "Proyectos Destacados",
-    "otros": "Otros Proyectos",
-    "mbta": {
-      "titulo": "MBTA – Gestión Administrativa y Nóminas Municipales",
-      "desc": "Plataforma gubernamental destinada a la administración de becarios, monotributistas, secretarías, presupuestos y procesos de liquidación municipal. Participé en el desarrollo de nuevas funcionalidades en Vue 3 + Quasar, autenticación gubernamental (VeDi), reportes en PDF/Excel y la migración del backend de PHP hacia Python con FastAPI y PostgreSQL."
-    },
-    "geoportal": {
-      "titulo": "Geoportal – Plataforma Web de Información Geográfica (GIS)",
-      "desc": "Plataforma web para la visualización, exploración y gestión de información geoespacial. Desarrollé funcionalidades de interacción en mapas con Leaflet, integración con servicios GIS (WMS/WFS expuestos por GeoServer), nuevos endpoints REST en FastAPI y modernización UI/UX con Vue 3 y Quasar Framework."
-    },
-    "nomida": {
-      "titulo": "NOMIDA Automations",
-      "subtitulo": "Plataforma de Automatización para WhatsApp Business",
-      "badge_destacado": "PROYECTO DESTACADO · FULL STACK",
-      "badge_desarrollo": "EN PRODUCCIÓN",
-      "desc": "Plataforma Full Stack multi-tenant para automatizar la atención de negocios mediante WhatsApp Business. Permite configurar respuestas automáticas, gestionar consultas, administrar reglas de conversación y analizar interacciones comerciales. Integra WhatsApp Cloud API y autenticación por roles.",
-      "features": {
-        "multitenant": "Arquitectura multi-tenant",
-        "whatsapp": "WhatsApp Cloud API",
-        "reglas": "Reglas configurables",
-        "consultas": "Gestión de consultas",
-        "analytics": "Analytics",
-        "deploy": "En producción"
-      }
-    },
+    "kicker": "04 / Portfolio",
+    "titulo": "Proyectos Técnicos Destacados",
+    "subtitulo": "Arquitecturas distribuidas, plataformas SaaS multi-tenant y sistemas web desplegados en producción.",
+    "destacados": "Proyectos Principales",
+    "otros_toggle_ver": "Ver proyectos anteriores",
+    "otros_toggle_ocultar": "Ocultar proyectos anteriores",
+    "otros": "Proyectos Anteriores",
     "ecommerce": {
       "titulo": "E-Commerce – Arquitectura de Microservicios",
-      "desc": "Plataforma de comercio electrónico desarrollada bajo una arquitectura de microservicios orientada a la escalabilidad y separación de dominios. Implementa servicios independientes para usuarios, productos, carrito y ventas utilizando Spring Boot y Spring Cloud, con comunicación mediante API Gateway, autenticación JWT y frontend desarrollado en Vue 3."
+      "subtitulo": "Sistema distribuido · Java, Spring Boot & Spring Cloud",
+      "badge_estado": "DICIEMBRE 2025",
+      "desc": "Plataforma de comercio electrónico con cuatro microservicios independientes (usuarios, productos, carritos y ventas), API Gateway, Eureka Server, OpenFeign, Database per Service en MySQL y JWT por roles.",
+      "highlights": [
+        "4 Microservicios + API Gateway",
+        "Eureka & OpenFeign",
+        "Database per Service",
+        "Spring Security JWT"
+      ]
+    },
+    "devbloom": {
+      "titulo": "DevBloom – Plataforma de Microaprendizaje",
+      "subtitulo": "Aplicación multiplataforma en producción con Java 21",
+      "badge_estado": "EN PRODUCCIÓN · JUN 2026",
+      "desc": "Aplicación multiplataforma desplegada en producción con backend en Java 21, arquitectura desacoplada y API REST. Implementa autenticación JWT, persistencia con JPA/Hibernate sobre PostgreSQL, migraciones versionadas con Flyway, contenerización con Docker y cliente multiplataforma en Vue 3 + Ionic.",
+      "highlights": [
+        "Backend Java 21 + Spring Boot",
+        "PostgreSQL + Flyway",
+        "Docker & JWT",
+        "Vue 3 + Ionic"
+      ]
+    },
+    "nomida": {
+      "titulo": "NOMIDA Automations – SaaS Multi-tenant",
+      "subtitulo": "Plataforma de automatización para WhatsApp Business Cloud API",
+      "badge_destacado": "PROYECTO DESTACADO · SAAS MULTI-TENANT",
+      "badge_estado": "EN PRODUCCIÓN · SEP 2026",
+      "desc": "Plataforma SaaS en producción para gestión y automatización de comunicaciones mediante WhatsApp Business Cloud API. Implementa arquitectura modular, APIs REST con FastAPI, webhooks y procesamiento de eventos externos, comunicación en tiempo real, control de acceso por roles y aislamiento de datos por organización.",
+      "features": {
+        "multitenant": "Arquitectura multi-tenant",
+        "whatsapp": "WhatsApp Business Cloud API",
+        "webhooks": "Webhooks y eventos externos",
+        "realtime": "Comunicación en tiempo real",
+        "rbac": "Control de acceso por roles",
+        "docker": "FastAPI + Alembic + Docker"
+      }
     },
     "veterinaria": {
-      "titulo": "Clínica Veterinaria – Web App",
-      "desc": "Sistema integral para la gestión de clínicas veterinarias que centraliza propietarios, mascotas, turnos e historiales clínicos. Implementa una arquitectura frontend-backend desacoplada con Vue 3 y Spring Boot, autenticación basada en roles y una API REST orientada a la administración eficiente de la información clínica."
+      "titulo": "Sistema de Gestión de Clínica Veterinaria",
+      "subtitulo": "Gestión clínica integral · Java 17 & Vue 3",
+      "badge_estado": "ACTUALIZADO JUN 2026",
+      "desc": "Sistema full stack para la administración de propietarios, mascotas, turnos e historiales clínicos con arquitectura desacoplada, API REST segura con Spring Security, autenticación y autorización por roles sobre MySQL.",
+      "highlights": [
+        "Java 17 + Spring Security",
+        "Autenticación y roles",
+        "API REST + MySQL",
+        "Frontend Vue 3"
+      ]
     },
     "blog": {
       "titulo": "Blog Personal",
-      "desc": "Plataforma de publicación de contenido desarrollada con arquitectura Full Stack desacoplada. Permite crear, editar y comentar publicaciones, incorporando interacción entre usuarios mediante menciones y notificaciones. Implementa autenticación segura con Spring Security y frontend desarrollado en Vue 3."
+      "desc": "Plataforma de publicación de contenido con arquitectura Full Stack desacoplada. Permite crear, editar y comentar publicaciones, con menciones, notificaciones, Spring Security y frontend en Vue 3."
     },
     "biblioteca": {
       "titulo": "Biblioteca SaaS – Gestión Bibliotecaria Virtual",
-      "desc": "Sistema web SaaS para la gestión integral de bibliotecas virtuales. Permite administrar catálogo, préstamos, reservas y usuarios mediante una plataforma con autenticación por roles, dashboard de métricas, generación de reportes PDF y gestión de reseñas. Desarrollado con Spring Boot, Thymeleaf y MySQL."
+      "desc": "Sistema web para administración de catálogos, préstamos, reservas y usuarios con autenticación por roles, dashboard de métricas y generación de reportes PDF. Desarrollado con Spring Boot, Thymeleaf y MySQL."
     },
-    "login": {
-      "titulo": "Login con Sistema de Roles",
-      "desc": "Aplicación de escritorio creada con Java y Swing, utilizando arquitectura por capas. Incluye validación de usuario, roles dinámicos y vistas específicas. Permite CRUD de usuarios con refresco automático."
-    },
-    "devbloom": {
-      "titulo": "DevBloom – Plataforma de Microaprendizaje & API",
-      "subtitulo": "Plataforma Full Stack de microaprendizaje para desarrolladores.",
-      "desc": "Aplicación multiplataforma orientada al aprendizaje continuo para desarrolladores. Ofrece contenido técnico personalizado, quiz diario, gamificación mediante XP, niveles y rachas, favoritos, historial, estadísticas de progreso y autenticación JWT."
-    },
-    "tecnologias": "Tecnologías:",
+    "tecnologias": "Stack:",
     "botones": {
       "ver": "Ver Proyecto",
-      "demo": "Ver demo",
-      "codigo": "Código",
-      "proximamente": "Próximamente en GitHub",
-      "sistema_privado": "Proyecto Laboral • En Producción"
+      "demo": "Ver en producción",
+      "codigo": "Ver código",
+      "proximamente": "Próximamente"
     }
   },
   "contacto": {
-    "titulo": "Contacto",
-    "subtitulo": "¿Querés saber más sobre mí o tenés alguna consulta?",
-    "texto": "Completá el formulario y enviame tu mensaje. Me pondré en contacto con vos a la brevedad. ¡Gracias por tu interés!",
-    "o_tambien": "o también en",
-    "descargar_cv": "Descargar CV",
+    "kicker": "05 / Contacto",
+    "titulo": "Hablemos",
+    "subtitulo": "¿Tenés una propuesta o querés conversar sobre un proyecto?",
+    "texto": "Enviame un mensaje por el formulario o conectemos directamente por correo, LinkedIn o GitHub. Respondo a la brevedad.",
+    "o_tambien": "Canales directos",
+    "descargar_cv": "Descargar CV (PDF)",
+    "copiar_email": "Copiar correo",
+    "email_copiado": "¡Copiado!",
     "labels": {
-      "asunto": "Asunto:",
-      "email": "Correo Electrónico:",
-      "mensaje": "Escriba su consulta aquí:"
+      "asunto": "Nombre o asunto",
+      "email": "Correo electrónico",
+      "mensaje": "Mensaje"
+    },
+    "placeholders": {
+      "asunto": "Ej. Propuesta Backend Java / Consulta",
+      "email": "tu@correo.com",
+      "mensaje": "Contame brevemente en qué te puedo ayudar..."
     },
     "botones": {
-      "enviar": "Enviar",
-      "enviando": "Enviando mensaje..."
+      "enviar": "Enviar mensaje",
+      "enviando": "Enviando..."
     },
     "swal": {
       "exito_titulo": "¡Mensaje enviado!",
-      "exito_texto": "Gracias por contactarme. <br> Te responderé a la brevedad. 🌸",
-      "error_titulo": "Oops...",
-      "error_texto": "Hubo un error al enviar el mensaje. Por favor, intentalo de nuevo."
+      "exito_texto": "Gracias por contactarme. <br> Te responderé a la brevedad.",
+      "error_titulo": "No se pudo enviar",
+      "error_texto": "Hubo un error al enviar el mensaje. Por favor, intentá de nuevo o escribime directo por correo."
     }
   },
   "footer": {
-    "texto": "© {year} Noelia Cabral. Todos los derechos reservados."
+    "texto": "© {year} Noelia Cabral · Software Developer · Backend & Full Stack."
   }
 }

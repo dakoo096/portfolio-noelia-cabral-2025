@@ -1,11 +1,10 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 
-import 'bootstrap/dist/css/bootstrap.min.css'
 import './assets/animations.css'
 import './assets/boxicons.min.css'
-
 import './assets/main.css'
+
 import router from './router'
 import { i18n } from './i18n'
 import AOS from 'aos'
@@ -18,14 +17,19 @@ app.use(router)
 
 app.mount('#app')
 
-// Inicialización diferida de AOS para no competir con el First Contentful Paint ni generar forced reflow
+// Sincronizar lang del documento con el idioma inicial
+if (typeof document !== 'undefined') {
+  document.documentElement.lang = i18n.global.locale.value || 'es'
+}
+
+// Inicialización diferida de AOS para no competir con el First Contentful Paint
 const initAOS = () => {
   AOS.init({
-    duration: 500, // Animación más rápida = más fluida
-    easing: 'ease-out-cubic', // Transición suave y liviana
-    once: true, // Evita que se repita en cada scroll (clave en mobile)
-    offset: 80, // Empieza antes = se siente más responsivo
-    mirror: false, // Evita animaciones al subir (pesado en mobile)
+    duration: 500,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 80,
+    mirror: false,
   })
 }
 
