@@ -255,7 +255,7 @@
     },
     "placeholders": {
       "asunto": "e.g. Backend Java role / Inquiry",
-      "email": "you@email.com",
+      "email": "you{'@'}email.com",
       "mensaje": "Tell me briefly how I can help..."
     },
     "botones": {

@@ -255,7 +255,7 @@
     },
     "placeholders": {
       "asunto": "Ej. Propuesta Backend Java / Consulta",
-      "email": "tu@correo.com",
+      "email": "tu{'@'}correo.com",
       "mensaje": "Contame brevemente en qué te puedo ayudar..."
     },
     "botones": {
