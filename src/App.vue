@@ -15,18 +15,16 @@
 </template>
 
 <script setup>
-import { ref, onMounted, nextTick, defineAsyncComponent } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import HeaderComponent from './components/MiHeader.vue'
 import BackToTop from './components/BackToTop.vue'
 import AcercaDeMi from './components/AcercaDeMi.vue'
+import MiExperiencia from './components/MiExperiencia.vue'
+import MiStack from './components/MiStack.vue'
+import MisProyectos from './components/MisProyectos.vue'
+import Contacto from './components/MiContacto.vue'
 import FooterComponent from './components/MiFooter.vue'
 import LoadingScreen from './components/LoadingScreen.vue'
-
-// Lazy loading para secciones below-the-fold
-const MiExperiencia = defineAsyncComponent(() => import('./components/MiExperiencia.vue'))
-const MiStack = defineAsyncComponent(() => import('./components/MiStack.vue'))
-const MisProyectos = defineAsyncComponent(() => import('./components/MisProyectos.vue'))
-const Contacto = defineAsyncComponent(() => import('./components/MiContacto.vue'))
 
 const isLoading = ref(true)
 const progress = ref(0)

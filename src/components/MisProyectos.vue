@@ -1,10 +1,5 @@
 <template>
-  <section
-    class="portfolio-section mis-proyectos"
-    id="mis-proyectos"
-    data-aos="fade-up"
-    data-aos-duration="500"
-  >
+  <section class="portfolio-section mis-proyectos" id="mis-proyectos">
     <div class="section-header">
       <span class="section-kicker">{{ $t('proyectos.kicker') }}</span>
       <h2 class="section-title">{{ $t('proyectos.titulo') }}</h2>
