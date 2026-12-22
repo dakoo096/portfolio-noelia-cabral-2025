@@ -11,19 +11,46 @@
       <p class="section-subtitle">{{ $t('stack.subtitulo') }}</p>
     </div>
 
-    <div class="stack-bento">
-      <div
-        v-for="(categoria, index) in categorias"
-        :key="index"
-        class="categoria-stack"
-        :class="{ 'categoria-destacada': categoria.destacada }"
-      >
+    <!-- Tarjeta principal: Backend & Arquitectura -->
+    <div class="categoria-stack categoria-destacada">
+      <div class="categoria-header">
+        <div class="categoria-title-wrap">
+          <i class="bx bx-server categoria-icon"></i>
+          <h3>{{ $t('stack.categorias.backend_arquitectura') }}</h3>
+        </div>
+      </div>
+
+      <div class="categoria-cards">
+        <StackCard
+          v-for="(skill, idx) in backendSkills"
+          :key="'be-' + idx"
+          :icono="skill.icono"
+          :nombre="skill.nombre"
+        />
+      </div>
+
+      <div class="sub-divider">
+        <span>{{ $t('stack.categorias.arquitectura') }}</span>
+      </div>
+
+      <div class="categoria-cards">
+        <StackCard
+          v-for="(concepto, idx) in arquitecturaConceptos"
+          :key="'arch-' + idx"
+          :nombre="concepto"
+          variant="concept"
+        />
+      </div>
+    </div>
+
+    <!-- 3 columnas equilibradas: Datos, DevOps & Testing, Frontend -->
+    <div class="stack-grid-3">
+      <div v-for="(categoria, index) in categoriasSecundarias" :key="index" class="categoria-stack">
         <div class="categoria-header">
           <div class="categoria-title-wrap">
             <i :class="['bx', categoria.icono, 'categoria-icon']"></i>
             <h3>{{ categoria.titulo }}</h3>
           </div>
-          <span class="categoria-count">{{ categoria.skills.length }}</span>
         </div>
 
         <div class="categoria-cards">
@@ -33,6 +60,8 @@
             :icono="skill.icono"
             :bxIcon="skill.bxIcon"
             :nombre="skill.nombre"
+            :variant="skill.variant"
+            :invertDark="skill.invertDark"
           />
         </div>
       </div>
@@ -47,47 +76,37 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
-const categorias = computed(() => [
-  {
-    titulo: t('stack.categorias.backend'),
-    icono: 'bx-server',
-    destacada: true,
-    skills: [
-      { icono: './img/logos/java.png', nombre: 'Java 17 / 21' },
-      { icono: './img/logos/springboot.png', nombre: 'Spring Boot' },
-      { icono: './img/logos/springcloud.png', nombre: 'Spring Cloud' },
-      { icono: './img/logos/springsecurity.png', nombre: 'Spring Security' },
-      { icono: './img/logos/hibernate.svg', nombre: 'Spring Data JPA / Hibernate' },
-      { icono: './img/logos/logopython.png', nombre: 'Python' },
-      { icono: './img/logos/logofastapi.svg', nombre: 'FastAPI' },
-      { icono: './img/logos/php.png', nombre: 'PHP' },
-    ],
-  },
-  {
-    titulo: t('stack.categorias.arquitectura'),
-    icono: 'bx-network-chart',
-    skills: [
-      { bxIcon: 'bx-grid-alt', nombre: t('stack.items.microservicios') },
-      { bxIcon: 'bx-transfer-alt', nombre: 'API Gateway' },
-      { bxIcon: 'bx-radar', nombre: 'Eureka / Service Discovery' },
-      { bxIcon: 'bx-link', nombre: 'OpenFeign' },
-      { bxIcon: 'bx-code-curly', nombre: 'APIs REST' },
-      { bxIcon: 'bx-cube-alt', nombre: t('stack.items.arquitectura_modular') },
-      { bxIcon: 'bx-wrench', nombre: t('stack.items.refactoring_legacy') },
-    ],
-  },
+const backendSkills = [
+  { icono: './img/logos/java.png', nombre: 'Java 17/21' },
+  { icono: './img/logos/springboot.png', nombre: 'Spring Boot' },
+  { icono: './img/logos/springcloud.png', nombre: 'Spring Cloud' },
+  { icono: './img/logos/springsecurity.png', nombre: 'Spring Security' },
+  { icono: './img/logos/hibernate.svg', nombre: 'JPA / Hibernate' },
+  { icono: './img/logos/logopython.png', nombre: 'Python' },
+  { icono: './img/logos/logofastapi.svg', nombre: 'FastAPI' },
+]
+
+const arquitecturaConceptos = computed(() => [
+  t('stack.items.microservicios'),
+  'API Gateway',
+  'Eureka / Service Discovery',
+  'OpenFeign',
+  'APIs REST',
+  t('stack.items.refactoring_legacy'),
+])
+
+const categoriasSecundarias = computed(() => [
   {
     titulo: t('stack.categorias.datos'),
     icono: 'bx-data',
     skills: [
       { icono: './img/logos/postgresql.png', nombre: 'PostgreSQL' },
       { icono: './img/logos/mysql.png', nombre: 'MySQL' },
-      { bxIcon: 'bx-table', nombre: t('stack.items.sql_modelado') },
-      { bxIcon: 'bx-cog', nombre: 'Stored Procedures' },
       { icono: './img/logos/sqlalchemy.svg', nombre: 'SQLAlchemy' },
       { icono: './img/logos/flyway.svg', nombre: 'Flyway' },
       { icono: './img/logos/alembic.svg', nombre: 'Alembic' },
-      { bxIcon: 'bx-layer', nombre: 'Database per Service' },
+      { nombre: 'Stored Procedures', variant: 'concept' },
+      { nombre: 'Database per Service', variant: 'concept' },
     ],
   },
   {
@@ -95,13 +114,10 @@ const categorias = computed(() => [
     icono: 'bx-terminal',
     skills: [
       { icono: './img/logos/docker.png', nombre: 'Docker' },
-      { icono: './img/logos/git.png', nombre: 'Git' },
-      { icono: './img/logos/github.png', nombre: 'GitHub' },
-      { bxIcon: 'bx-package', nombre: 'Maven' },
-      { bxIcon: 'bx-git-branch', nombre: 'CI/CD' },
-      { icono: './img/logos/postman.png', nombre: 'Postman' },
+      { icono: './img/logos/git.png', nombre: 'Git / GitHub' },
       { icono: './img/logos/pytest.svg', nombre: 'Pytest' },
-      { icono: './img/logos/cypress.png', nombre: 'Cypress' },
+      { icono: './img/logos/cypress.png', nombre: 'Cypress', invertDark: true },
+      { nombre: 'CI/CD', variant: 'concept' },
     ],
   },
   {
@@ -109,26 +125,16 @@ const categorias = computed(() => [
     icono: 'bx-layout',
     skills: [
       { icono: './img/logos/vue.png', nombre: 'Vue 3' },
-      { icono: './img/logos/quasar.png', nombre: 'Quasar' },
       { icono: './img/logos/typescript.svg', nombre: 'TypeScript' },
-      { icono: './img/logos/javascript.png', nombre: 'JavaScript' },
+      { icono: './img/logos/quasar.png', nombre: 'Quasar' },
       { icono: './img/logos/ionic_logo.png', nombre: 'Ionic' },
       { icono: './img/logos/pinia.png', nombre: 'Pinia' },
-      { bxIcon: 'bx-cloud-download', nombre: 'Axios' },
-      { icono: './img/logos/vite.png', nombre: 'Vite' },
-      { icono: './img/logos/tailwindcss.svg', nombre: 'Tailwind CSS' },
     ],
   },
 ])
 </script>
 
 <style scoped>
-.stack-bento {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.35rem;
-}
-
 .categoria-stack {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -144,7 +150,7 @@ const categorias = computed(() => [
 }
 
 .categoria-destacada {
-  grid-column: 1 / -1;
+  margin-bottom: 1.35rem;
   background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-soft) 100%);
   border-color: var(--accent-border);
 }
@@ -153,9 +159,8 @@ const categorias = computed(() => [
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 1rem;
-  margin-bottom: 1.15rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.1rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -166,7 +171,7 @@ const categorias = computed(() => [
 }
 
 .categoria-icon {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: var(--accent-primary);
   background: var(--accent-soft);
   padding: 0.4rem;
@@ -181,14 +186,28 @@ const categorias = computed(() => [
   margin: 0;
 }
 
-.categoria-count {
+.sub-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.85rem;
+}
+
+.sub-divider span {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--accent-primary);
-  background: var(--accent-soft);
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.sub-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
 }
 
 .categoria-cards {
@@ -197,17 +216,31 @@ const categorias = computed(() => [
   gap: 0.55rem;
 }
 
-@media (max-width: 820px) {
-  .stack-bento {
-    grid-template-columns: 1fr;
+.stack-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+}
+
+@media (max-width: 1024px) {
+  .stack-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .categoria-destacada {
-    grid-column: auto;
+  .stack-grid-3 .categoria-stack:last-child {
+    grid-column: 1 / -1;
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 680px) {
+  .stack-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-grid-3 .categoria-stack:last-child {
+    grid-column: auto;
+  }
+
   .categoria-stack {
     padding: 1.2rem;
   }

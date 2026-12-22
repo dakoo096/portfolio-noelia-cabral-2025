@@ -114,16 +114,13 @@ const proyectoNomida = computed(() => ({
     t('proyectos.nomida.features.docker'),
   ],
   tecnologias: [
-    { icono: './img/logos/logopython.png', nombre: 'Python' },
     { icono: './img/logos/logofastapi.svg', nombre: 'FastAPI' },
-    { icono: './img/logos/sqlalchemy.svg', nombre: 'SQLAlchemy' },
     { icono: './img/logos/postgresql.png', nombre: 'PostgreSQL' },
     { icono: './img/logos/alembic.svg', nombre: 'Alembic' },
     { icono: './img/logos/docker.png', nombre: 'Docker' },
+    { icono: './img/logos/whatsapp.svg', nombre: 'WhatsApp Cloud API' },
     { icono: './img/logos/vue.png', nombre: 'Vue 3' },
     { icono: './img/logos/quasar.png', nombre: 'Quasar' },
-    { icono: './img/logos/typescript.svg', nombre: 'TypeScript' },
-    { icono: './img/logos/whatsapp.svg', nombre: 'WhatsApp Cloud API' },
   ],
 }))
 
@@ -149,10 +146,8 @@ const proyectosPrincipales = computed(() => [
       { icono: './img/logos/springboot.png', nombre: 'Spring Boot' },
       { icono: './img/logos/springcloud.png', nombre: 'Spring Cloud' },
       { icono: './img/logos/springsecurity.png', nombre: 'Spring Security' },
-      { icono: './img/logos/hibernate.svg', nombre: 'JPA / Hibernate' },
       { icono: './img/logos/mysql.png', nombre: 'MySQL' },
       { icono: './img/logos/vue.png', nombre: 'Vue 3' },
-      { icono: './img/logos/typescript.svg', nombre: 'TypeScript' },
     ],
   },
   {
@@ -174,14 +169,10 @@ const proyectosPrincipales = computed(() => [
     tecnologias: [
       { icono: './img/logos/java.png', nombre: 'Java 21' },
       { icono: './img/logos/springboot.png', nombre: 'Spring Boot' },
-      { icono: './img/logos/springsecurity.png', nombre: 'Spring Security' },
-      { icono: './img/logos/hibernate.svg', nombre: 'JPA / Hibernate' },
       { icono: './img/logos/postgresql.png', nombre: 'PostgreSQL' },
       { icono: './img/logos/flyway.svg', nombre: 'Flyway' },
       { icono: './img/logos/docker.png', nombre: 'Docker' },
-      { icono: './img/logos/vue.png', nombre: 'Vue 3' },
-      { icono: './img/logos/ionic_logo.png', nombre: 'Ionic' },
-      { icono: './img/logos/typescript.svg', nombre: 'TypeScript' },
+      { icono: './img/logos/ionic_logo.png', nombre: 'Ionic + Vue 3' },
     ],
   },
   {
@@ -204,7 +195,6 @@ const proyectosPrincipales = computed(() => [
       { icono: './img/logos/java.png', nombre: 'Java 17' },
       { icono: './img/logos/springboot.png', nombre: 'Spring Boot' },
       { icono: './img/logos/springsecurity.png', nombre: 'Spring Security' },
-      { icono: './img/logos/hibernate.svg', nombre: 'JPA' },
       { icono: './img/logos/mysql.png', nombre: 'MySQL' },
       { icono: './img/logos/vue.png', nombre: 'Vue 3' },
     ],

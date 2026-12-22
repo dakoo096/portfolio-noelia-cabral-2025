@@ -274,6 +274,11 @@ code,
   background: var(--bg-surface-soft);
 }
 
+/* Contraste en modo oscuro para logos puntuales */
+body.dark-mode .invert-on-dark {
+  filter: invert(1) brightness(1.4);
+}
+
 /* Selección de texto */
 ::selection {
   background: var(--accent-soft-strong);

@@ -49,7 +49,7 @@
   },
   "experiencia": {
     "kicker": "02 / Trayectoria",
-    "titulo": "Experiencia y Formación",
+    "titulo": "Experiencia",
     "subtitulo": "Experiencia en sistemas productivos de alto impacto, modernización de arquitectura y formación continua en ingeniería de software y gestión tecnológica.",
     "tab_experiencia": "Experiencia Profesional",
     "tab_educacion": "Educación y Formación",
@@ -146,10 +146,11 @@
     ]
   },
   "stack": {
-    "kicker": "03 / Competencias",
-    "titulo": "Competencias Técnicas",
+    "kicker": "03 / Stack",
+    "titulo": "Habilidades",
     "subtitulo": "Stack organizado con foco en ingeniería backend, arquitectura de microservicios, persistencia relacional, contenedores y desarrollo frontend moderno.",
     "categorias": {
+      "backend_arquitectura": "Backend & Arquitectura",
       "backend": "Backend",
       "arquitectura": "Arquitectura & Patrones",
       "datos": "Datos y Persistencia",
@@ -159,13 +160,13 @@
     "items": {
       "microservicios": "Microservicios",
       "arquitectura_modular": "Arquitectura Modular",
-      "refactoring_legacy": "Refactoring & Sistemas Legacy",
-      "sql_modelado": "SQL & Modelado Relacional"
+      "refactoring_legacy": "Legacy & Refactoring",
+      "sql_modelado": "Modelado SQL"
     }
   },
   "proyectos": {
     "kicker": "04 / Portfolio",
-    "titulo": "Proyectos Técnicos Destacados",
+    "titulo": "Proyectos",
     "subtitulo": "Arquitecturas distribuidas, plataformas SaaS multi-tenant y sistemas web desplegados en producción.",
     "destacados": "Proyectos Principales",
     "otros_toggle_ver": "Ver proyectos anteriores",
@@ -240,7 +241,7 @@
   },
   "contacto": {
     "kicker": "05 / Contacto",
-    "titulo": "Hablemos",
+    "titulo": "Contacto",
     "subtitulo": "¿Tenés una propuesta o querés conversar sobre un proyecto?",
     "texto": "Enviame un mensaje por el formulario o conectemos directamente por correo, LinkedIn o GitHub. Respondo a la brevedad.",
     "o_tambien": "Canales directos",

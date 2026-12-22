@@ -1,7 +1,7 @@
 {
   "navbar": {
     "inicio": "Home",
-    "acerca_de_mi": "About",
+    "acerca_de_mi": "About Me",
     "experiencia": "Experience",
     "mis_habilidades": "Skills",
     "mis_proyectos": "Projects",
@@ -49,7 +49,7 @@
   },
   "experiencia": {
     "kicker": "02 / Background",
-    "titulo": "Experience & Education",
+    "titulo": "Experience",
     "subtitulo": "Hands-on experience delivering production systems, modernizing legacy platforms, and pursuing continuous education in software engineering and technology management.",
     "tab_experiencia": "Professional Experience",
     "tab_educacion": "Education & Training",
@@ -146,10 +146,11 @@
     ]
   },
   "stack": {
-    "kicker": "03 / Capabilities",
-    "titulo": "Technical Skills",
+    "kicker": "03 / Stack",
+    "titulo": "Skills",
     "subtitulo": "Skill set organized around backend engineering, microservices architecture, relational data persistence, containers, and modern frontend development.",
     "categorias": {
+      "backend_arquitectura": "Backend & Architecture",
       "backend": "Backend",
       "arquitectura": "Architecture & Patterns",
       "datos": "Data & Persistence",
@@ -159,13 +160,13 @@
     "items": {
       "microservicios": "Microservices",
       "arquitectura_modular": "Modular Architecture",
-      "refactoring_legacy": "Refactoring & Legacy Systems",
-      "sql_modelado": "SQL & Relational Modeling"
+      "refactoring_legacy": "Legacy & Refactoring",
+      "sql_modelado": "SQL Modeling"
     }
   },
   "proyectos": {
     "kicker": "04 / Portfolio",
-    "titulo": "Featured Technical Projects",
+    "titulo": "Projects",
     "subtitulo": "Distributed architectures, multi-tenant SaaS platforms, and full stack web applications running in production.",
     "destacados": "Core Projects",
     "otros_toggle_ver": "Show earlier projects",
@@ -240,7 +241,7 @@
   },
   "contacto": {
     "kicker": "05 / Contact",
-    "titulo": "Let's Talk",
+    "titulo": "Contact",
     "subtitulo": "Have an opportunity or want to discuss a project?",
     "texto": "Send me a message through the form or reach out directly via email, LinkedIn, or GitHub. I'll reply shortly.",
     "o_tambien": "Direct channels",
